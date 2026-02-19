@@ -1,0 +1,221 @@
+export type MindMapThemeKey = "parchment" | "slate" | "ocean" | "rose" | "pastel" | "neon" | "board";
+
+export const mindmapThemes: Record<
+  MindMapThemeKey,
+  {
+    label: string;
+    description: string;
+    vars: Record<string, string>;
+    palette?: {
+      node: string[];
+      border?: string[];
+      pill: string[];
+    };
+  }
+> = {
+  parchment: {
+    label: "羊皮纸",
+    description: "温暖纸感、柔和线条",
+    vars: {
+      "--mm-bg": "hsl(44 38% 96%)",
+      "--mm-grid": "hsl(28 22% 76% / 0.35)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(28 18% 70%)",
+      "--mm-text": "hsl(24 25% 18%)",
+      "--mm-muted": "hsl(24 12% 44%)",
+      "--mm-root": "hsl(24 28% 16%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(36 35% 93%)",
+      "--mm-edge": "hsl(24 18% 55% / 0.6)",
+      "--mm-quote-bg": "hsl(46 90% 90%)",
+      "--mm-quote-border": "hsl(38 88% 70%)",
+      "--mm-quote-text": "hsl(24 35% 20%)",
+      "--mm-pill": "hsl(36 30% 90%)",
+    },
+  },
+  slate: {
+    label: "云灰",
+    description: "极简、结构清晰",
+    vars: {
+      "--mm-bg": "hsl(210 15% 96%)",
+      "--mm-grid": "hsl(210 12% 70% / 0.3)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(210 10% 75%)",
+      "--mm-text": "hsl(210 14% 18%)",
+      "--mm-muted": "hsl(210 10% 42%)",
+      "--mm-root": "hsl(210 16% 20%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(210 20% 94%)",
+      "--mm-edge": "hsl(210 12% 55% / 0.55)",
+      "--mm-quote-bg": "hsl(210 35% 92%)",
+      "--mm-quote-border": "hsl(210 40% 70%)",
+      "--mm-quote-text": "hsl(210 18% 20%)",
+      "--mm-pill": "hsl(210 20% 92%)",
+    },
+  },
+  ocean: {
+    label: "海湾",
+    description: "清爽蓝绿、轻盈",
+    vars: {
+      "--mm-bg": "hsl(190 30% 96%)",
+      "--mm-grid": "hsl(190 25% 72% / 0.3)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(190 18% 70%)",
+      "--mm-text": "hsl(200 20% 18%)",
+      "--mm-muted": "hsl(200 10% 40%)",
+      "--mm-root": "hsl(200 30% 20%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(190 35% 92%)",
+      "--mm-edge": "hsl(190 22% 55% / 0.55)",
+      "--mm-quote-bg": "hsl(178 70% 90%)",
+      "--mm-quote-border": "hsl(178 70% 65%)",
+      "--mm-quote-text": "hsl(180 25% 22%)",
+      "--mm-pill": "hsl(190 35% 92%)",
+    },
+  },
+  rose: {
+    label: "蔷薇",
+    description: "柔和暖色、强调重点",
+    vars: {
+      "--mm-bg": "hsl(20 30% 96%)",
+      "--mm-grid": "hsl(15 22% 72% / 0.3)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(12 18% 72%)",
+      "--mm-text": "hsl(15 20% 18%)",
+      "--mm-muted": "hsl(15 10% 40%)",
+      "--mm-root": "hsl(15 25% 20%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(20 40% 92%)",
+      "--mm-edge": "hsl(12 22% 55% / 0.55)",
+      "--mm-quote-bg": "hsl(12 85% 92%)",
+      "--mm-quote-border": "hsl(12 80% 70%)",
+      "--mm-quote-text": "hsl(15 25% 22%)",
+      "--mm-pill": "hsl(20 35% 92%)",
+    },
+  },
+  pastel: {
+    label: "柔彩",
+    description: "彩色卡片、轻快布局",
+    vars: {
+      "--mm-bg": "hsl(210 25% 98%)",
+      "--mm-grid": "hsl(210 18% 80% / 0.35)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(210 10% 82%)",
+      "--mm-text": "hsl(220 18% 18%)",
+      "--mm-muted": "hsl(220 10% 42%)",
+      "--mm-root": "hsl(246 38% 55%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(210 25% 96%)",
+      "--mm-edge": "hsl(220 12% 60% / 0.6)",
+      "--mm-quote-bg": "hsl(48 90% 92%)",
+      "--mm-quote-border": "hsl(42 80% 70%)",
+      "--mm-quote-text": "hsl(24 35% 20%)",
+      "--mm-pill": "hsl(210 18% 92%)",
+    },
+    palette: {
+      node: [
+        "hsl(196 60% 88%)",
+        "hsl(150 55% 88%)",
+        "hsl(30 80% 90%)",
+        "hsl(340 70% 90%)",
+        "hsl(260 65% 90%)",
+      ],
+      border: [
+        "hsl(196 45% 70%)",
+        "hsl(150 40% 70%)",
+        "hsl(30 60% 72%)",
+        "hsl(340 50% 72%)",
+        "hsl(260 45% 72%)",
+      ],
+      pill: [
+        "hsl(196 65% 92%)",
+        "hsl(150 60% 92%)",
+        "hsl(30 85% 92%)",
+        "hsl(340 70% 92%)",
+        "hsl(260 70% 92%)",
+      ],
+    },
+  },
+  neon: {
+    label: "霓虹",
+    description: "暗黑霓虹、科技感",
+    vars: {
+      "--mm-bg": "hsl(220 15% 10%)",
+      "--mm-grid": "hsl(220 12% 30% / 0.4)",
+      "--mm-card": "hsl(220 14% 16%)",
+      "--mm-border": "hsl(220 18% 35%)",
+      "--mm-text": "hsl(210 20% 90%)",
+      "--mm-muted": "hsl(210 10% 65%)",
+      "--mm-root": "hsl(146 48% 28%)",
+      "--mm-root-text": "hsl(0 0% 98%)",
+      "--mm-node-header": "hsl(220 18% 18%)",
+      "--mm-edge": "hsl(168 70% 55% / 0.7)",
+      "--mm-quote-bg": "hsl(50 80% 25%)",
+      "--mm-quote-border": "hsl(46 80% 45%)",
+      "--mm-quote-text": "hsl(50 90% 85%)",
+      "--mm-pill": "hsl(220 16% 22%)",
+    },
+    palette: {
+      node: [
+        "hsl(184 40% 18%)",
+        "hsl(210 38% 18%)",
+        "hsl(150 35% 18%)",
+        "hsl(260 35% 20%)",
+      ],
+      border: [
+        "hsl(184 60% 45%)",
+        "hsl(210 60% 45%)",
+        "hsl(150 55% 45%)",
+        "hsl(260 55% 50%)",
+      ],
+      pill: [
+        "hsl(184 35% 22%)",
+        "hsl(210 35% 22%)",
+        "hsl(150 30% 22%)",
+        "hsl(260 30% 24%)",
+      ],
+    },
+  },
+  board: {
+    label: "便签",
+    description: "看板卡片、清爽点阵",
+    vars: {
+      "--mm-bg": "hsl(210 25% 98%)",
+      "--mm-grid": "hsl(210 18% 80% / 0.4)",
+      "--mm-card": "hsl(0 0% 100%)",
+      "--mm-border": "hsl(210 16% 86%)",
+      "--mm-text": "hsl(220 18% 18%)",
+      "--mm-muted": "hsl(220 10% 45%)",
+      "--mm-root": "hsl(260 55% 74%)",
+      "--mm-root-text": "hsl(250 35% 20%)",
+      "--mm-node-header": "hsl(210 25% 96%)",
+      "--mm-edge": "hsl(220 12% 65% / 0.6)",
+      "--mm-quote-bg": "hsl(48 90% 92%)",
+      "--mm-quote-border": "hsl(42 80% 72%)",
+      "--mm-quote-text": "hsl(24 35% 20%)",
+      "--mm-pill": "hsl(210 20% 94%)",
+    },
+    palette: {
+      node: [
+        "hsl(275 75% 94%)",
+        "hsl(35 90% 92%)",
+        "hsl(200 85% 92%)",
+        "hsl(145 70% 92%)",
+      ],
+      border: [
+        "hsl(275 50% 82%)",
+        "hsl(35 60% 80%)",
+        "hsl(200 55% 82%)",
+        "hsl(145 45% 80%)",
+      ],
+      pill: [
+        "hsl(275 75% 96%)",
+        "hsl(35 90% 96%)",
+        "hsl(200 85% 96%)",
+        "hsl(145 70% 96%)",
+      ],
+    },
+  },
+};
+
+export const defaultMindMapTheme: MindMapThemeKey = "board";

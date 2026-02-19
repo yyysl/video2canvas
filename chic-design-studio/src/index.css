@@ -1,0 +1,400 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple-inspired Design System for Video2Canvas */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 211 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 211 100% 50%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 0 0% 0%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 211 100% 50%;
+
+    --chart-1: 211 100% 50%;
+    --chart-2: 262 83% 58%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 43 96% 56%;
+    --chart-5: 0 84% 60%;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    
+    /* Apple-style shadows */
+    --shadow-subtle: 0 2px 8px hsl(0 0% 0% / 0.04);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.08);
+    --shadow-elevated: 0 12px 40px hsl(0 0% 0% / 0.12);
+    --shadow-hero: 0 24px 80px hsl(0 0% 0% / 0.16);
+
+    /* Gradient tokens */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.8) 0%, hsl(0 0% 100% / 0.4) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(211 100% 50%) 0%, hsl(262 83% 58%) 100%);
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+
+    --accent: 211 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 211 100% 50%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 211 100% 50%;
+
+    --chart-1: 211 100% 60%;
+    --chart-2: 262 83% 68%;
+    --chart-3: 142 71% 55%;
+    --chart-4: 43 96% 66%;
+    --chart-5: 0 84% 70%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0%) 0%, hsl(0 0% 6%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.1) 0%, hsl(0 0% 100% / 0.05) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: var(--gradient-glass);
+  }
+
+  .shadow-hero {
+    box-shadow: var(--shadow-hero);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer components {
+  .mindmap-theme {
+    --mm-bg: hsl(44 38% 96%);
+    --mm-grid: hsl(28 22% 76% / 0.35);
+    --mm-card: hsl(0 0% 100%);
+    --mm-border: hsl(28 18% 70%);
+    --mm-text: hsl(24 25% 18%);
+    --mm-muted: hsl(24 12% 44%);
+    --mm-root: hsl(24 28% 16%);
+    --mm-root-text: hsl(0 0% 98%);
+    --mm-node-header: hsl(36 35% 93%);
+    --mm-edge: hsl(24 18% 55% / 0.6);
+    --mm-quote-bg: hsl(46 90% 90%);
+    --mm-quote-border: hsl(38 88% 70%);
+    --mm-quote-text: hsl(24 35% 20%);
+    --mm-pill: hsl(36 30% 90%);
+  }
+
+  .mindmap-surface {
+    background: var(--mm-bg);
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+  }
+
+  .mindmap-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--mm-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .mindmap-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mindmap-surface.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .mindmap-canvas {
+    background: var(--mm-bg);
+    background-image: radial-gradient(var(--mm-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .mindmap-node {
+    background: var(--mm-card);
+    border: 1px solid var(--mm-border);
+    color: var(--mm-text);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .mindmap-node-header {
+    color: var(--mm-muted);
+    background: var(--mm-node-header);
+  }
+
+  .mindmap-node--root {
+    background: var(--mm-root);
+    color: var(--mm-root-text);
+    border-color: var(--mm-root);
+  }
+
+  .mindmap-node--quote {
+    background: var(--mm-quote-bg);
+    color: var(--mm-quote-text);
+    border-color: var(--mm-quote-border);
+  }
+
+  .mindmap-pill {
+    background: var(--mm-pill);
+    color: var(--mm-muted);
+  }
+
+  .mindmap-handle {
+    background: var(--mm-edge) !important;
+  }
+
+  .mindmap-connector {
+    background: var(--mm-edge);
+  }
+
+  .mindmap-subnode {
+    min-width: 200px;
+    max-width: 320px;
+    border-radius: 12px;
+    border: 1px solid var(--mm-border);
+    color: var(--mm-text);
+    background: var(--mm-pill);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .mindmap-main-node {
+    position: relative;
+  }
+
+  .mindmap-main-node::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 64px;
+    height: 1px;
+    background: var(--mm-edge);
+    transform: translateY(-50%);
+  }
+
+  .mindmap-main-node[data-side="left"]::after {
+    right: -64px;
+  }
+
+  .mindmap-main-node[data-side="right"]::after {
+    left: -64px;
+  }
+
+  .mindmap-spine {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: center top;
+  }
+
+  .mindmap-rows {
+    width: 100%;
+  }
+
+  .mindmap-spine::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 64px;
+    bottom: 12px;
+    width: 2px;
+    background: var(--mm-edge);
+    opacity: 0.45;
+    transform: translateX(-50%);
+  }
+
+  .mindmap-group {
+    position: relative;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--mm-border);
+    background: var(--mm-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mindmap-group::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: var(--mm-edge);
+    opacity: 0.35;
+  }
+
+  .mindmap-group::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    width: 12px;
+    height: 1px;
+    background: var(--mm-edge);
+  }
+
+  .mindmap-group[data-side="left"]::before {
+    right: -10px;
+  }
+
+  .mindmap-group[data-side="left"]::after {
+    right: -12px;
+  }
+
+  .mindmap-group[data-side="right"]::before {
+    left: -10px;
+  }
+
+  .mindmap-group[data-side="right"]::after {
+    left: -12px;
+  }
+
+  .mindmap-theme[data-theme="pastel"] .mindmap-node {
+    border-radius: 12px;
+  }
+
+  .mindmap-theme[data-theme="pastel"] .mindmap-node-header {
+    background: hsl(0 0% 100% / 0.7);
+  }
+
+  .mindmap-theme[data-theme="neon"] .mindmap-node {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px hsl(180 60% 40% / 0.35), 0 8px 30px hsl(180 60% 20% / 0.2);
+  }
+
+  .mindmap-theme[data-theme="neon"] .mindmap-node-header {
+    background: hsl(220 20% 18% / 0.8);
+  }
+
+  .mindmap-theme[data-theme="neon"] .mindmap-pill {
+    color: hsl(210 20% 88%);
+  }
+
+  .mindmap-theme[data-theme="neon"] .mindmap-connector {
+    box-shadow: 0 0 12px hsl(180 70% 55% / 0.5);
+  }
+
+  .mindmap-theme[data-theme="board"] .mindmap-node {
+    border-radius: 14px;
+    box-shadow: 0 10px 24px hsl(220 20% 70% / 0.25);
+  }
+
+  .mindmap-theme[data-theme="board"] .mindmap-node--root {
+    background: hsl(260 70% 92%);
+    border-color: hsl(260 55% 75%);
+    color: hsl(260 35% 20%);
+  }
+
+  .mindmap-theme[data-theme="board"] .mindmap-node-header {
+    background: hsl(0 0% 100% / 0.8);
+    border: 1px solid hsl(210 18% 86%);
+    font-weight: 600;
+  }
+
+  .mindmap-theme[data-theme="board"] .mindmap-pill {
+    border: 1px solid hsl(210 16% 86%);
+  }
+}
